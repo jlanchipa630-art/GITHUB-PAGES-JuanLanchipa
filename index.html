@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🍔 Chef Rápido</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(135deg,#667eea 0%, #764ba2 100%);
+  color:#333;
+}
+
+.header{
+  background:linear-gradient(135deg,#ff6b35,#f7931e);
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.header h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.header p{
+  font-size:1.2rem;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:30px;
+}
+
+.menu-section{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+}
+
+.section-title{
+  background:#ff6b35;
+  color:white;
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.food-item{
+  display:flex;
+  gap:20px;
+  margin-bottom:20px;
+  padding:20px;
+  border-radius:20px;
+  background:#f5f5f5;
+}
+
+.food-image{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+.food-info{
+  flex:1;
+}
+
+.food-name{
+  margin-bottom:10px;
+}
+
+.food-desc{
+  margin-bottom:15px;
+  color:#666;
+}
+
+.price-section{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.food-price{
+  color:#ff6b35;
+  font-size:1.5rem;
+  font-weight:bold;
+}
+
+.quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.qty-btn{
+  width:35px;
+  height:35px;
+  border:none;
+  border-radius:50%;
+  background:#ff6b35;
+  color:white;
+  cursor:pointer;
+  font-size:1.2rem;
+}
+
+.qty-display{
+  font-weight:bold;
+  font-size:1.2rem;
+}
+
+.cart{
+  background:white;
+  margin-top:40px;
+  padding:30px;
+  border-radius:25px;
+}
+
+.cart h2{
+  margin-bottom:20px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.selected-products{
+  margin-top:30px;
+}
+
+.selected-products h3{
+  margin-bottom:20px;
+  color:#ff6b35;
+}
+
+.selected-card{
+  display:flex;
+  gap:15px;
+  background:#f5f5f5;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:15px;
+  align-items:center;
+}
+
+.selected-card img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.selected-info{
+  flex:1;
+}
+
+.selected-info h4{
+  margin-bottom:8px;
+}
+
+.selected-info p{
+  font-size:0.9rem;
+  color:#666;
+  margin-bottom:5px;
+}
+
+.selected-info span{
+  color:#ff6b35;
+  font-weight:bold;
+}
+
+.total-display{
+  font-size:2rem;
+  margin:30px 0;
+  color:#ff6b35;
+}
+
+.order-btn{
+  width:100%;
+  padding:20px;
+  border:none;
+  border-radius:20px;
+  background:#28a745;
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+.empty-cart{
+  text-align:center;
+  color:#777;
+}
+
+.empty-title{
+  font-size:1.3rem;
+  margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+  .food-item{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .food-image{
+    margin:auto;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>🍔 CHEF RÁPIDO</h1>
+
+  <p>
+    🥪 Sandwiches Perfectos • Pedidos Online • Delivery
+  </p>
+</header>
+
+<main class="container">
+
+  <section class="menu-grid">
+
+    <section class="menu-section">
+
+      <div class="section-title">
+        🥪 SANDWICHES
+      </div>
+
+      <article class="food-item">
+
+        <img
+          src="https://images.unsplash.com/photo-1550317138-10000687a72b?q=80&w=1200"
+          alt="Hamburguesa"
+          class="food-image"
+        >
+
+        <div class="food-info">
+
+          <h3 class="food-name">
+            Hamburguesa Clásica
+          </h3>
+
+          <p class="food-desc">
+            Carne premium, queso cheddar y vegetales frescos.
+          </p>
+
+          <div class="price-section">
+
+            <span class="food-price">
+              $8.50
+            </span>
+
+            <div class="quantity-controls">
+
+              <button class="qty-btn"
+                onclick="changeQuantity('burger', -1)">
+                −
+              </button>
+
+              <span class="qty-display" id="burger-qty">
+                0
+              </span>
+
+              <button class="qty-btn"
+                onclick="changeQuantity('burger', 1)">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="food-item">
+
+        <img
+          src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=1200"
+          alt="Sandwich"
+          class="food-image"
+        >
+
+        <div class="food-info">
+
+          <h3 class="food-name">
+            Sandwich Especial
+          </h3>
+
+          <p class="food-desc">
+            Jamón, queso derretido y salsa especial.
+          </p>
+
+          <div class="price-section">
+
+            <span class="food-price">
+              $6.00
+            </span>
+
+            <div class="quantity-controls">
+
+              <button class="qty-btn"
+                onclick="changeQuantity('sandwich', -1)">
+                −
+              </button>
+
+              <span class="qty-display" id="sandwich-qty">
+                0
+              </span>
+
+              <button class="qty-btn"
+                onclick="changeQuantity('sandwich', 1)">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </section>
+
+  <aside class="cart">
+
+    <h2>🛒 Tu Pedido</h2>
+
+    <div id="cart-items" class="empty-cart">
+
+      <div class="empty-title">
+        👆 Selecciona productos
+      </div>
+
+      <p>
+        Tu carrito está vacío
+      </p>
+
+    </div>
+
+    <section class="selected-products">
+
+      <h3>🍟 Productos Seleccionados</h3>
+
+      <div id="selected-products-list"></div>
+
+    </section>
+
+    <div class="total-display">
+      Total: $
+      <span id="totalAmount">0.00</span>
+    </div>
+
+    <button class="order-btn" onclick="confirmOrder()">
+      ✅ CONFIRMAR PEDIDO
+    </button>
+<a href="🍔 Chef Rápido - Pedidos Online(1).html">
+  <button class="order-btn">
+    ⬅️ Volver a la página anterior
+  </button>
+</a>
+  </aside>
+
+</main>
+
+<script>
+
+const products = {
+
+  burger:{
+    name:"Hamburguesa Clásica",
+    price:8.50,
+    image:"https://images.unsplash.com/photo-1550317138-10000687a72b?q=80&w=1200",
+    review:"🍔 Hamburguesa jugosa con queso cheddar y pan artesanal."
+  },
+
+  sandwich:{
+    name:"Sandwich Especial",
+    price:6.00,
+    image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=1200",
+    review:"🥪 Sandwich fresco con ingredientes premium."
+  }
+
+}
+
+let quantities = {}
+
+function changeQuantity(item, change){
+
+  if(!quantities[item]){
+    quantities[item] = 0
+  }
+
+  const newQty = quantities[item] + change
+
+  if(newQty < 0){
+    return
+  }
+
+  quantities[item] = newQty
+
+  document.getElementById(item + "-qty").textContent = newQty
+
+  updateCart()
+}
+
+function updateCart(){
+
+  let total = 0
+  let cartHTML = ""
+  let selectedHTML = ""
+
+  for(let item in quantities){
+
+    if(quantities[item] > 0){
+
+      const subtotal =
+        quantities[item] * products[item].price
+
+      total += subtotal
+
+      cartHTML += `
+        <div class="cart-item">
+          <span>
+            ${products[item].name} x${quantities[item]}
+          </span>
+
+          <strong>
+            $${subtotal.toFixed(2)}
+          </strong>
+        </div>
+      `
+
+      selectedHTML += `
+        <div class="selected-card">
+
+          <img src="${products[item].image}">
+
+          <div class="selected-info">
+
+            <h4>
+              ${products[item].name}
+            </h4>
+
+            <p>
+              ${products[item].review}
+            </p>
+
+            <span>
+              Cantidad: ${quantities[item]}
+            </span>
+
+          </div>
+
+        </div>
+      `
+    }
+  }
+
+  const cartItems =
+    document.getElementById("cart-items")
+
+  const selectedList =
+    document.getElementById("selected-products-list")
+
+  if(cartHTML){
+
+    cartItems.innerHTML = cartHTML
+    selectedList.innerHTML = selectedHTML
+
+  }else{
+
+    cartItems.innerHTML = `
+      <div class="empty-title">
+        👆 Selecciona productos
+      </div>
+
+      <p>
+        Tu carrito está vacío
+      </p>
+    `
+
+    selectedList.innerHTML = `
+      <p style="color:#777;">
+        No hay productos seleccionados.
+      </p>
+    `
+  }
+
+  document.getElementById("totalAmount")
+    .textContent = total.toFixed(2)
+}
+
+function confirmOrder(){
+
+  const total = parseFloat(
+    document.getElementById("totalAmount").textContent
+  )
+
+  if(total === 0){
+
+    alert("😅 Primero agrega productos")
+    return
+  }
+
+  alert("🎉 Pedido confirmado correctamente")
+
+  quantities = {}
+
+  document
+    .querySelectorAll('[id$="-qty"]')
+    .forEach(qty => qty.textContent = "0")
+
+  updateCart()
+}
+
+updateCart()
+
+</script>
+
+</body>
+</html>

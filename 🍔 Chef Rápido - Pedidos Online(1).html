@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 Chef Rápido - Pedidos Online</title>
+
+    <!-- Conexión al CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🍔 CHEF RÁPIDO</h1>
+        <p>🥪 Sandwiches Perfectos • 10+ Años de Experiencia • Pedidos Online</p>
+    </div>
+
+    <div class="container">
+
+        <div class="menu-grid">
+
+            <!-- SANDWICHES -->
+            <div class="menu-section">
+
+                <div class="section-title">
+                    🥪 SANDWICHES FRESCOS
+                </div>
+
+                <!-- Producto 1 -->
+                <div class="food-item" data-item="clasico">
+
+                    <img src="imagenes/clasico.jpg"
+                         alt="Jamón y Queso"
+                         class="food-image">
+
+                    <div class="food-info">
+
+                        <div class="food-name">
+                            Clásico Jamón y Queso
+                        </div>
+
+                        <div class="food-desc">
+                            Jamón cocido, queso muzzarella derretido,
+                            tomate y lechuga fresca
+                        </div>
+
+                        <div class="price-section">
+
+                            <div class="food-price">
+                                $4.50
+                            </div>
+
+                            <div class="quantity-controls">
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('clasico', -1)">
+                                    −
+                                </button>
+
+                                <span class="qty-display" id="clasico-qty">
+                                    0
+                                </span>
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('clasico', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="food-item" data-item="pollo">
+
+                    <img src="imagenes/pollo.jpg"
+                         alt="Pollo Crujiente"
+                         class="food-image">
+
+                    <div class="food-info">
+
+                        <div class="food-name">
+                            Pollo Crujiente
+                        </div>
+
+                        <div class="food-desc">
+                            Pechuga empanada crujiente,
+                            lechuga, tomate y mayonesa especial
+                        </div>
+
+                        <div class="price-section">
+
+                            <div class="food-price">
+                                $5.80
+                            </div>
+
+                            <div class="quantity-controls">
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('pollo', -1)">
+                                    −
+                                </button>
+
+                                <span class="qty-display" id="pollo-qty">
+                                    0
+                                </span>
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('pollo', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="food-item" data-item="milanesa">
+
+                    <img src="imagenes/milanesa.jpg"
+                         alt="Milanesa"
+                         class="food-image">
+
+                    <div class="food-info">
+
+                        <div class="food-name">
+                            Milanesa Especial
+                        </div>
+
+                        <div class="food-desc">
+                            Milanesa de carne jugosa,
+                            queso, jamón, huevo frito y salsa criolla
+                        </div>
+
+                        <div class="price-section">
+
+                            <div class="food-price">
+                                $6.20
+                            </div>
+
+                            <div class="quantity-controls">
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('milanesa', -1)">
+                                    −
+                                </button>
+
+                                <span class="qty-display" id="milanesa-qty">
+                                    0
+                                </span>
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('milanesa', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BEBIDAS -->
+            <div class="menu-section">
+
+                <div class="section-title">
+                    🥤 BEBIDAS 500ml
+                </div>
+
+                <!-- Coca Cola -->
+                <div class="food-item" data-item="coca">
+
+                    <img src="imagenes/coca.jpg"
+                         alt="Coca Cola"
+                         class="food-image">
+
+                    <div class="food-info">
+
+                        <div class="food-name">
+                            Coca Cola
+                        </div>
+
+                        <div class="food-desc">
+                            Clásica, original, bien fría
+                        </div>
+
+                        <div class="price-section">
+
+                            <div class="food-price">
+                                $2.00
+                            </div>
+
+                            <div class="quantity-controls">
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('coca', -1)">
+                                    −
+                                </button>
+
+                                <span class="qty-display" id="coca-qty">
+                                    0
+                                </span>
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('coca', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sprite -->
+                <div class="food-item" data-item="sprite">
+
+                    <img src="imagenes/sprite.jpg"
+                         alt="Sprite"
+                         class="food-image">
+
+                    <div class="food-info">
+
+                        <div class="food-name">
+                            Sprite
+                        </div>
+
+                        <div class="food-desc">
+                            Lima-limón refrescante
+                        </div>
+
+                        <div class="price-section">
+
+                            <div class="food-price">
+                                $2.00
+                            </div>
+
+                            <div class="quantity-controls">
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('sprite', -1)">
+                                    −
+                                </button>
+
+                                <span class="qty-display" id="sprite-qty">
+                                    0
+                                </span>
+
+                                <button class="qty-btn"
+                                    onclick="changeQuantity('sprite', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARRITO -->
+   <div class="cart">
+
+    <h3>
+        🛒 Tu Pedido
+    </h3>
+
+    <div id="cart-items"></div>
+
+    <div class="total">
+        Total: $
+        <span id="totalAmount">0.00</span>
+    </div>
+
+    <a href="index.html" class="order-btn">
+        ✅ CONFIRMAR PEDIDO
+    </a>
+
+</div>
+
+    </div>
+
+    <!-- Conexión al JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
